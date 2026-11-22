@@ -1,0 +1,9 @@
+# Unity package repo ignores
+Library/
+Temp/
+obj/
+*.csproj
+*.sln
+.vs/
+.idea/
+.DS_Store

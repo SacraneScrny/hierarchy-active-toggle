@@ -1,0 +1,9 @@
+{
+    "name": "Sackrany.HierarchyActiveToggle.Editor",
+    "rootNamespace": "Sackrany.HierarchyActiveToggle",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

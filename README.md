@@ -1,0 +1,37 @@
+# Hierarchy Active Toggle
+
+Per-row `ActiveSelf` checkboxes at the left edge of the Hierarchy window.
+Click a checkbox to invert the GameObject's active state (with Undo support).
+
+## Compatibility
+
+| Unity version | Hierarchy | Backend |
+|---|---|---|
+| 6000.6+ | New (UI Toolkit, default) | `Unity.Hierarchy` `BindViewItem` + `Toggle` at row index 0 |
+| 6000.6+ | Legacy (opt-in) | `hierarchyWindowItemByEntityIdOnGUI` |
+| 6000.0 – 6000.4 | Legacy | `hierarchyWindowItemByEntityIdOnGUI` |
+| 2021.3 and older | Legacy | `hierarchyWindowItemOnGUI` (`instanceID`) |
+
+No configuration needed — the right backend is picked at compile time.
+
+## Install
+
+**From git:** Package Manager → `+` → Add package from git URL:
+
+```
+https://github.com/<your-account>/hierarchy-active-toggle.git
+```
+
+(replace with the real repo URL)
+
+**Embedded:** copy this folder into your project's `Packages/` directory.
+
+## Notes
+
+- New Hierarchy: clicks on the checkbox don't propagate to the row, so double-clicking a checkbox never triggers rename mode and never changes selection.
+- Checkbox state refreshes when `activeSelf` is changed elsewhere (Inspector, Undo, code).
+- Minimum Unity version: 2021.3.
+
+## License
+
+MIT © sackrany. See [LICENSE](LICENSE).
