@@ -7,19 +7,12 @@ using UnityEngine.UIElements;
 
 namespace Sackrany.HierarchyActiveToggle
 {
-    /// <summary>
-    /// Tracks the GameObject currently under the mouse cursor in the Hierarchy window.
-    /// </summary>
     internal static class HoverTracker
     {
         private static GameObject s_Hovered;
 
         public static GameObject Hovered => s_Hovered != null ? s_Hovered : null;
 
-        /// <summary>
-        /// True when the mouse is currently over any Hierarchy window (new or legacy).
-        /// Guards against stale hover data.
-        /// </summary>
         public static bool IsMouseOverHierarchy()
         {
             EditorWindow window = EditorWindow.mouseOverWindow;
@@ -31,7 +24,6 @@ namespace Sackrany.HierarchyActiveToggle
 
         public static void TrackRow(VisualElement row, EntityId id)
         {
-            // Unregister first: view items are recycled, so bind can run several times per row.
             row.UnregisterCallback<MouseEnterEvent>(OnRowMouseEnter);
             row.RegisterCallback<MouseEnterEvent>(OnRowMouseEnter);
             row.UnregisterCallback<MouseLeaveEvent>(OnRowMouseLeave);
@@ -62,10 +54,6 @@ namespace Sackrany.HierarchyActiveToggle
 #else
         private static Event s_LastLegacyEvent;
 
-        /// <summary>
-        /// Legacy IMGUI Hierarchy: call for every visible row on every GUI event.
-        /// Resets on each new event pass, so hovering empty window space clears the hover.
-        /// </summary>
         public static void UpdateLegacyHover(GameObject go, Rect selectionRect)
         {
             Event e = Event.current;

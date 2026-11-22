@@ -9,9 +9,6 @@ using UnityEngine.UIElements;
 
 namespace Sackrany.HierarchyActiveToggle
 {
-    /// <summary>
-    /// Per-row ActiveSelf checkboxes at the left edge of the Hierarchy window.
-    /// </summary>
     [InitializeOnLoad]
     internal static class HierarchyActiveCheckboxes
     {
@@ -21,7 +18,6 @@ namespace Sackrany.HierarchyActiveToggle
         static HierarchyActiveCheckboxes()
         {
 #if UNITY_6000_6_OR_NEWER
-            // Новая Hierarchy (UI Toolkit, дефолт в 6000.6+).
             HierarchyWindow.BindViewItem += OnBindViewItem;
             HierarchyWindow.UnbindViewItem += OnUnbindViewItem;
             ActiveStateService.Changed += RefreshToggles;
@@ -29,10 +25,8 @@ namespace Sackrany.HierarchyActiveToggle
             Undo.undoRedoPerformed += RefreshToggles;
 #endif
 #if UNITY_6000_5_OR_NEWER
-            // Legacy Hierarchy в Unity 6000.5+.
             EditorApplication.hierarchyWindowItemByEntityIdOnGUI += OnLegacyHierarchyGUI;
 #else
-            // Legacy Hierarchy в Unity старше 6000.5.
             EditorApplication.hierarchyWindowItemOnGUI += OnLegacyHierarchyGUI;
 #endif
         }
@@ -53,7 +47,6 @@ namespace Sackrany.HierarchyActiveToggle
 
             EntityId id = go.GetEntityId();
 
-            // Айтем могли перебиндить без отвязки — убираем старый тоггл, чтобы не дублировать.
             RemoveToggle(item);
 
             var toggle = new Toggle { tooltip = "ActiveSelf (Alt+A toggles hovered)" };
@@ -64,8 +57,6 @@ namespace Sackrany.HierarchyActiveToggle
             toggle.style.marginLeft = 2;
             toggle.style.marginRight = 1;
             toggle.SetValueWithoutNotify(go.activeSelf);
-            // Клики по чекбоксу не должны долетать до строки,
-            // иначе даблклик (выкл-вкл) включает переименование.
             toggle.RegisterCallback<ClickEvent>(evt => evt.StopPropagation());
             toggle.RegisterValueChangedCallback(evt =>
             {
@@ -73,7 +64,6 @@ namespace Sackrany.HierarchyActiveToggle
                 ActiveStateService.Set(target, evt.newValue);
             });
 
-            // Индекс 0 = самый левый край строки: все чекбоксы в одну линию.
             item.RowContainer.Insert(0, toggle);
             HoverTracker.TrackRow(item.RowContainer, id);
             s_Toggles[toggle] = id;
@@ -87,7 +77,6 @@ namespace Sackrany.HierarchyActiveToggle
 
         private static void RemoveToggle(HierarchyViewItem item)
         {
-            // Вью переиспользует айтемы, поэтому добавленный тоггл убираем при отвязке.
             item.RowContainer.Query<Toggle>(className: ToggleUssClass).ForEach(toggle =>
             {
                 s_Toggles.Remove(toggle);
@@ -95,8 +84,6 @@ namespace Sackrany.HierarchyActiveToggle
             });
         }
 
-        // Подтягиваем состояние, если activeSelf поменяли не через наш тоггл
-        // (инспектор, хоткей, Undo, код), т.к. забинженные айтемы сами не обновляются.
         private static void RefreshToggles()
         {
             foreach (KeyValuePair<Toggle, EntityId> pair in s_Toggles)
@@ -122,7 +109,6 @@ namespace Sackrany.HierarchyActiveToggle
             if (go == null)
                 return;
 
-            // Фиксированный левый край, не зависит от индента вложенности.
             var toggleRect = new Rect(
                 LeftMargin,
                 selectionRect.y + (selectionRect.height - ToggleSize) * 0.5f,

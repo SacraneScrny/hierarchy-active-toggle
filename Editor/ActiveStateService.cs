@@ -4,9 +4,6 @@ using UnityEngine;
 
 namespace Sackrany.HierarchyActiveToggle
 {
-    /// <summary>
-    /// Single place that flips GameObject active state (Undo-aware).
-    /// </summary>
     internal static class ActiveStateService
     {
         public static event Action Changed;

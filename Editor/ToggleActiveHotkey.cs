@@ -4,11 +4,6 @@ using UnityEngine;
 
 namespace Sackrany.HierarchyActiveToggle
 {
-    /// <summary>
-    /// Hotkey: toggles the GameObject under the cursor in the Hierarchy window,
-    /// or the selected GameObject when the mouse is elsewhere.
-    /// Rebindable via Edit > Shortcuts.
-    /// </summary>
     internal static class ToggleActiveHotkey
     {
         [Shortcut("Hierarchy Active Toggle/Toggle Hovered or Selected", KeyCode.A, ShortcutModifiers.Alt)]
