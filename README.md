@@ -32,4 +32,4 @@ https://github.com/SacraneScrny/hierarchy-active-toggle.git
 
 ## License
 
-MIT © sackrany. See [LICENSE](LICENSE).
+MIT © sackrany. See [LICENSE.md](LICENSE.md).
