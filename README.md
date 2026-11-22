@@ -19,10 +19,8 @@ No configuration needed — the right backend is picked at compile time.
 **From git:** Package Manager → `+` → Add package from git URL:
 
 ```
-https://github.com/<your-account>/hierarchy-active-toggle.git
+https://github.com/SacraneScrny/hierarchy-active-toggle.git
 ```
-
-(replace with the real repo URL)
 
 **Embedded:** copy this folder into your project's `Packages/` directory.
 
