@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.0] - 2026-11-22
+### Added
+- `Alt+A` hotkey (rebindable via Edit > Shortcuts): toggles the GameObject under the cursor in the Hierarchy window, or the selected GameObject when the mouse is elsewhere.
+- Code split by responsibility: `ActiveStateService`, `HoverTracker`, `HierarchyActiveCheckboxes`, `ToggleActiveHotkey`.
+
 ## [1.0.0] - 2026-11-22
 
 ### Added

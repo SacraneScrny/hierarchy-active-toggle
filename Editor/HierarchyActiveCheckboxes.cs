@@ -1,7 +1,7 @@
-using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 #if UNITY_6000_6_OR_NEWER
+using System.Collections.Generic;
 using Unity.Hierarchy;
 using Unity.Hierarchy.Editor;
 using UnityEngine.UIElements;
@@ -9,18 +9,22 @@ using UnityEngine.UIElements;
 
 namespace Sackrany.HierarchyActiveToggle
 {
+    /// <summary>
+    /// Per-row ActiveSelf checkboxes at the left edge of the Hierarchy window.
+    /// </summary>
     [InitializeOnLoad]
-    public static class HierarchyActiveToggle
+    internal static class HierarchyActiveCheckboxes
     {
         private const float ToggleSize = 15f;
         private const float LeftMargin = 1f;
 
-        static HierarchyActiveToggle()
+        static HierarchyActiveCheckboxes()
         {
 #if UNITY_6000_6_OR_NEWER
             // Новая Hierarchy (UI Toolkit, дефолт в 6000.6+).
             HierarchyWindow.BindViewItem += OnBindViewItem;
             HierarchyWindow.UnbindViewItem += OnUnbindViewItem;
+            ActiveStateService.Changed += RefreshToggles;
             EditorApplication.hierarchyChanged += RefreshToggles;
             Undo.undoRedoPerformed += RefreshToggles;
 #endif
@@ -52,7 +56,7 @@ namespace Sackrany.HierarchyActiveToggle
             // Айтем могли перебиндить без отвязки — убираем старый тоггл, чтобы не дублировать.
             RemoveToggle(item);
 
-            var toggle = new Toggle { tooltip = "ActiveSelf" };
+            var toggle = new Toggle { tooltip = "ActiveSelf (Alt+A toggles hovered)" };
             toggle.AddToClassList(ToggleUssClass);
             toggle.style.width = 16;
             toggle.style.flexShrink = 0;
@@ -66,20 +70,18 @@ namespace Sackrany.HierarchyActiveToggle
             toggle.RegisterValueChangedCallback(evt =>
             {
                 GameObject target = EditorUtility.EntityIdToObject(id) as GameObject;
-                if (target == null)
-                    return;
-                Undo.RecordObject(target, "Toggle Active");
-                target.SetActive(evt.newValue);
-                EditorUtility.SetDirty(target);
+                ActiveStateService.Set(target, evt.newValue);
             });
 
             // Индекс 0 = самый левый край строки: все чекбоксы в одну линию.
             item.RowContainer.Insert(0, toggle);
+            HoverTracker.TrackRow(item.RowContainer, id);
             s_Toggles[toggle] = id;
         }
 
         private static void OnUnbindViewItem(HierarchyWindow window, HierarchyView view, HierarchyViewItem item)
         {
+            HoverTracker.UntrackRow(item.RowContainer);
             RemoveToggle(item);
         }
 
@@ -94,7 +96,7 @@ namespace Sackrany.HierarchyActiveToggle
         }
 
         // Подтягиваем состояние, если activeSelf поменяли не через наш тоггл
-        // (инспектор, Undo, код), т.к. забинженные айтемы сами не обновляются.
+        // (инспектор, хоткей, Undo, код), т.к. забинженные айтемы сами не обновляются.
         private static void RefreshToggles()
         {
             foreach (KeyValuePair<Toggle, EntityId> pair in s_Toggles)
@@ -115,6 +117,8 @@ namespace Sackrany.HierarchyActiveToggle
         {
             GameObject go = EditorUtility.InstanceIDToObject(instanceID) as GameObject;
 #endif
+            HoverTracker.UpdateLegacyHover(go, selectionRect);
+
             if (go == null)
                 return;
 
@@ -128,11 +132,7 @@ namespace Sackrany.HierarchyActiveToggle
             EditorGUI.BeginChangeCheck();
             bool newActive = GUI.Toggle(toggleRect, go.activeSelf, GUIContent.none);
             if (EditorGUI.EndChangeCheck())
-            {
-                Undo.RecordObject(go, "Toggle Active");
-                go.SetActive(newActive);
-                EditorUtility.SetDirty(go);
-            }
+                ActiveStateService.Set(go, newActive);
         }
     }
 }

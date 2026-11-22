@@ -3,6 +3,12 @@
 Per-row `ActiveSelf` checkboxes at the left edge of the Hierarchy window.
 Click a checkbox to invert the GameObject's active state (with Undo support).
 
+## Hotkey
+
+`Alt+A` toggles the GameObject under the cursor in the Hierarchy window
+(regardless of selection), or the selected GameObject when the mouse is elsewhere.
+Rebindable via Edit > Shortcuts > Hierarchy Active Toggle.
+
 ## Compatibility
 
 | Unity version | Hierarchy | Backend |

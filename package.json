@@ -1,6 +1,6 @@
 {
   "name": "com.sackrany.hierarchy-active-toggle",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "Hierarchy Active Toggle",
   "description": "Per-row ActiveSelf checkboxes at the left edge of the Hierarchy window. Supports the new UI Toolkit Hierarchy (Unity 6000.6+) and the legacy IMGUI Hierarchy, with backward compatibility down to Unity 2021.3.",
   "unity": "2021.3",
