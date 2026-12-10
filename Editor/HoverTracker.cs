@@ -51,7 +51,8 @@ namespace Sackrany.HierarchyActiveToggle
                 && s_Hovered == (EditorUtility.EntityIdToObject(id) as GameObject))
                 s_Hovered = null;
         }
-#else
+#endif
+
         private static Event s_LastLegacyEvent;
 
         public static void UpdateLegacyHover(GameObject go, Rect selectionRect)
@@ -67,6 +68,5 @@ namespace Sackrany.HierarchyActiveToggle
             if (go != null && selectionRect.Contains(e.mousePosition))
                 s_Hovered = go;
         }
-#endif
     }
 }

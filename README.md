@@ -13,10 +13,9 @@ Rebindable via Edit > Shortcuts > Hierarchy Active Toggle.
 
 | Unity version | Hierarchy | Backend |
 |---|---|---|
-| 6000.6+ | New (UI Toolkit, default) | `Unity.Hierarchy` `BindViewItem` + `Toggle` at row index 0 |
-| 6000.6+ | Legacy (opt-in) | `hierarchyWindowItemByEntityIdOnGUI` |
-| 6000.0 – 6000.4 | Legacy | `hierarchyWindowItemByEntityIdOnGUI` |
-| 2021.3 and older | Legacy | `hierarchyWindowItemOnGUI` (`instanceID`) |
+| 6000.6+ (Unity 6.6+) | New (UI Toolkit, default) | `Unity.Hierarchy` `BindViewItem` + `Toggle` at row index 0 |
+| 6000.5+ (incl. 6000.6 legacy opt-in) | Legacy | `hierarchyWindowItemByEntityIdOnGUI` |
+| 2021.3 – 6000.4 | Legacy | `hierarchyWindowItemOnGUI` (`instanceID`) |
 
 No configuration needed — the right backend is picked at compile time.
 
