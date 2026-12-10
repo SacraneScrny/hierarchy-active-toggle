@@ -13,7 +13,7 @@ namespace Sackrany.HierarchyActiveToggle
     internal static class HierarchyActiveCheckboxes
     {
         private const float ToggleSize = 15f;
-        private const float NameGap = 4f;
+        private const float NameGap = 16f;
 
         static HierarchyActiveCheckboxes()
         {
@@ -33,6 +33,7 @@ namespace Sackrany.HierarchyActiveToggle
 
 #if UNITY_6000_6_OR_NEWER
         private const string ToggleUssClass = "hierarchy-active-toggle";
+        private const float ToggleOpacity = 0.45f;
         private static readonly Dictionary<Toggle, EntityId> s_Toggles = new Dictionary<Toggle, EntityId>();
 
         private static void OnBindViewItem(HierarchyWindow window, HierarchyView view, HierarchyViewItem item)
@@ -54,9 +55,12 @@ namespace Sackrany.HierarchyActiveToggle
             toggle.style.width = 16;
             toggle.style.flexShrink = 0;
             toggle.style.alignSelf = Align.Center;
-            toggle.style.marginLeft = 4;
+            toggle.style.marginLeft = 16;
             toggle.style.marginRight = 0;
             toggle.focusable = false;
+            toggle.style.opacity = ToggleOpacity;
+            toggle.RegisterCallback<MouseEnterEvent>(evt => toggle.style.opacity = 1f);
+            toggle.RegisterCallback<MouseLeaveEvent>(evt => toggle.style.opacity = ToggleOpacity);
             toggle.SetValueWithoutNotify(go.activeSelf);
             toggle.RegisterCallback<ClickEvent>(evt => evt.StopPropagation());
             toggle.RegisterValueChangedCallback(evt =>

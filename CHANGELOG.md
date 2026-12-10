@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.1] - 2026-12-10
+### Changed
+- UI Toolkit toggle: base opacity 0.45, full opacity on hover; tab-sized gap (16px) between name and checkbox (all backends).
+
 ## [1.2.0] - 2026-12-10
 ### Changed
 - Checkbox position: now right after the GameObject name (follows indent + name length) instead of the far-left edge. New Hierarchy uses `LeftCustomContainer`, legacy IMGUI draws after measured label width. Applies to all Unity versions.
