@@ -1,6 +1,6 @@
 # Hierarchy Active Toggle
 
-Per-row `ActiveSelf` checkboxes at the left edge of the Hierarchy window.
+Per-row `ActiveSelf` checkboxes right after the GameObject name in the Hierarchy window.
 Click a checkbox to invert the GameObject's active state (with Undo support).
 
 ## Hotkey
@@ -13,7 +13,7 @@ Rebindable via Edit > Shortcuts > Hierarchy Active Toggle.
 
 | Unity version | Hierarchy | Backend |
 |---|---|---|
-| 6000.6+ (Unity 6.6+) | New (UI Toolkit, default) | `Unity.Hierarchy` `BindViewItem` + `Toggle` at row index 0 |
+| 6000.6+ (Unity 6.6+) | New (UI Toolkit, default) | `Unity.Hierarchy` `BindViewItem` + `Toggle` in `LeftCustomContainer` (right after name) |
 | 6000.5+ (incl. 6000.6 legacy opt-in) | Legacy | `hierarchyWindowItemByEntityIdOnGUI` |
 | 2021.3 – 6000.4 | Legacy | `hierarchyWindowItemOnGUI` (`instanceID`) |
 

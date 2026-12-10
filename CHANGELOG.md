@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.0] - 2026-12-10
+### Changed
+- Checkbox position: now right after the GameObject name (follows indent + name length) instead of the far-left edge. New Hierarchy uses `LeftCustomContainer`, legacy IMGUI draws after measured label width. Applies to all Unity versions.
+
 ## [1.1.1] - 2026-12-10
 ### Fixed
 - Unity 6.6 (6000.6) support: `CS0117: 'HoverTracker' does not contain a definition for 'UpdateLegacyHover'` — legacy hover tracking is now available in all builds, since 6000.6 subscribes to both the UI Toolkit backend and the legacy `hierarchyWindowItemByEntityIdOnGUI` backend.

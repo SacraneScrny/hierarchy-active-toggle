@@ -13,7 +13,7 @@ namespace Sackrany.HierarchyActiveToggle
     internal static class HierarchyActiveCheckboxes
     {
         private const float ToggleSize = 15f;
-        private const float LeftMargin = 1f;
+        private const float NameGap = 4f;
 
         static HierarchyActiveCheckboxes()
         {
@@ -54,8 +54,9 @@ namespace Sackrany.HierarchyActiveToggle
             toggle.style.width = 16;
             toggle.style.flexShrink = 0;
             toggle.style.alignSelf = Align.Center;
-            toggle.style.marginLeft = 2;
-            toggle.style.marginRight = 1;
+            toggle.style.marginLeft = 4;
+            toggle.style.marginRight = 0;
+            toggle.focusable = false;
             toggle.SetValueWithoutNotify(go.activeSelf);
             toggle.RegisterCallback<ClickEvent>(evt => evt.StopPropagation());
             toggle.RegisterValueChangedCallback(evt =>
@@ -64,7 +65,7 @@ namespace Sackrany.HierarchyActiveToggle
                 ActiveStateService.Set(target, evt.newValue);
             });
 
-            item.RowContainer.Insert(0, toggle);
+            item.LeftCustomContainer.Add(toggle);
             HoverTracker.TrackRow(item.RowContainer, id);
             s_Toggles[toggle] = id;
         }
@@ -77,7 +78,7 @@ namespace Sackrany.HierarchyActiveToggle
 
         private static void RemoveToggle(HierarchyViewItem item)
         {
-            item.RowContainer.Query<Toggle>(className: ToggleUssClass).ForEach(toggle =>
+            item.LeftCustomContainer.Query<Toggle>(className: ToggleUssClass).ForEach(toggle =>
             {
                 s_Toggles.Remove(toggle);
                 toggle.RemoveFromHierarchy();
@@ -109,8 +110,9 @@ namespace Sackrany.HierarchyActiveToggle
             if (go == null)
                 return;
 
+            float labelWidth = EditorStyles.label.CalcSize(new GUIContent(go.name)).x;
             var toggleRect = new Rect(
-                LeftMargin,
+                selectionRect.x + labelWidth + NameGap,
                 selectionRect.y + (selectionRect.height - ToggleSize) * 0.5f,
                 ToggleSize,
                 ToggleSize);
